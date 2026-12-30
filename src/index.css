@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+
+@theme {
+  --color-xamar-forest: #0B3B31;
+  --color-xamar-forest-dark: #072B24;
+  --color-xamar-gold: #E89B3C;
+  --color-xamar-gold-hover: #D4882A;
+  --color-xamar-cream: #F6F2E4;
+  --color-xamar-bg: #F3F5F2;
+}
+
+@keyframes xamarArchFloat {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-3px) scale(1.03);
+  }
+}
+
+@keyframes xamarCanopyPulse {
+  0%, 100% {
+    opacity: 0.85;
+    transform: translateX(0px);
+  }
+  50% {
+    opacity: 1;
+    transform: translateX(1.5px);
+  }
+}
+
+.xamar-logo-float {
+  animation: xamarArchFloat 3.6s ease-in-out infinite;
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 300ms cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 300ms ease;
+}
+
+.xamar-logo-canopy {
+  animation: xamarCanopyPulse 2.8s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xamar-logo-float,
+  .xamar-logo-canopy {
+    animation: none;
+  }
+}
